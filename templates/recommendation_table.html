@@ -1,0 +1,53 @@
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Symbol</th>
+<th>Action</th>
+<th>Entry</th>
+<th>Target</th>
+<th>SL</th>
+<th>Status</th>
+<th>Strategy</th>
+<th>Confidence</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for call in calls %}
+
+<tr>
+
+<td>{{ call.recommendation_id }}</td>
+<td>{{ call.symbol }}</td>
+<td>{{ call.action }}</td>
+<td>{{ call.entry_price }}</td>
+<td>{{ call.target_price }}</td>
+<td>{{ call.stop_loss }}</td>
+<td>{{ call.status }}</td>
+<td>{{ call.strategy }}</td>
+<td>{{ call.confidence_score }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="9">
+No records found
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>

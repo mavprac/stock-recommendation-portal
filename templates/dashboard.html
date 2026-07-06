@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Dashboard
+</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Live Equity Calls</h5>
+                <h1>{{ live_equity }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Live F&O Calls</h5>
+                <h1>{{ live_fo }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Closed Calls</h5>
+                <h1>{{ closed_calls }}</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h3>
+Latest Recommendations
+</h3>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+    <th>Time</th>
+    <th>Symbol</th>
+    <th>Instrument</th>
+    <th>Action</th>
+    <th>Entry</th>
+    <th>Target</th>
+    <th>SL</th>
+    <th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for rec in recommendations %}
+
+<tr>
+
+<td>{{ rec.timestamp }}</td>
+
+<td>{{ rec.symbol }}</td>
+
+<td>{{ rec.instrument }}</td>
+
+<td>{{ rec.action }}</td>
+
+<td>{{ rec.entry_price }}</td>
+
+<td>{{ rec.target_price }}</td>
+
+<td>{{ rec.stop_loss }}</td>
+
+<td>{{ rec.status }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8">
+No recommendations available
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
